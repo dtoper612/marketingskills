@@ -65,6 +65,9 @@ This automatically installs to your `.claude/skills/` directory.
 
 ### Option 2: Claude Code Plugin
 
+The Claude plugin manifest is stored at `.claude-plugin/marketplace.json`. If you add/remove skills, update the manifest and run `python scripts/validate_marketplace.py`.
+
+
 Install via Claude Code's built-in plugin system:
 
 ```bash
@@ -180,6 +183,22 @@ You can also invoke skills directly:
 - `marketing-psychology` - Mental models and psychology
 - `launch-strategy` - Product launches and announcements
 - `pricing-strategy` - Pricing, packaging, and monetization
+
+## Versioning & Compatibility
+
+To maximize compatibility with Claude Desktop and Claude Cowork:
+
+- Keep skill frontmatter to only `name` and `description`
+- Track per-skill versions in [`VERSIONS.md`](VERSIONS.md)
+- Use Git commit history and optional Git tags for release references
+
+Maintainers can validate repository metadata with:
+
+```bash
+python scripts/validate_frontmatter.py
+python scripts/validate_versions.py
+python scripts/validate_marketplace.py
+```
 
 ## Contributing
 

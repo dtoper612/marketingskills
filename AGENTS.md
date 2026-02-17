@@ -29,11 +29,23 @@ marketingskills/
 
 **Not applicable** - This is a content-only repository with no executable code.
 
-Verify manually:
-- YAML frontmatter is valid
-- `name` field matches directory name exactly
+Validate with:
+
+```bash
+python scripts/validate_frontmatter.py
+python scripts/validate_versions.py
+python scripts/validate_marketplace.py
+```
+
+Validation checks:
+- YAML frontmatter delimiters and key/value format
+- Only `name` and `description` keys are present
+- `name` matches directory name exactly
 - `name` is 1-64 chars, lowercase alphanumeric and hyphens only
 - `description` is 1-1024 characters
+- Plugin manifest skill list covers all local skills with no missing/extra entries
+
+For skill version tracking, use `VERSIONS.md` (and Git history/tags), not frontmatter keys.
 
 ## Agent Skills Specification
 
@@ -48,14 +60,14 @@ description: What this skill does and when to use it. Include trigger phrases.
 ---
 ```
 
+For maximum compatibility with Claude Desktop and Claude Cowork, keep frontmatter to **only** `name` and `description`. Do not add `version`, `license`, `metadata`, or other keys in `SKILL.md`.
+
 ### Frontmatter Field Constraints
 
 | Field         | Required | Constraints                                                      |
 |---------------|----------|------------------------------------------------------------------|
 | `name`        | Yes      | 1-64 chars, lowercase `a-z`, numbers, hyphens. Must match dir.   |
 | `description` | Yes      | 1-1024 chars. Describe what it does and when to use it.          |
-| `license`     | No       | License name (default: MIT)                                      |
-| `metadata`    | No       | Key-value pairs (author, version, etc.)                          |
 
 ### Name Field Rules
 
@@ -127,6 +139,13 @@ This repo also serves as a plugin marketplace. The manifest at `.claude-plugin/m
 ```
 
 See [Claude Code plugins documentation](https://code.claude.com/docs/en/plugins.md) for details.
+
+### Version Tracking (No Frontmatter Version Keys)
+
+- Keep `SKILL.md` frontmatter limited to `name` and `description`.
+- Record version changes in `VERSIONS.md`.
+- Use commit history and optional tags for release references.
+- Validate version table integrity with `python scripts/validate_versions.py`.
 
 ## Git Workflow
 

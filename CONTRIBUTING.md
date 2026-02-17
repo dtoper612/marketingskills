@@ -29,7 +29,7 @@ description: When to use this skill. Include trigger phrases and keywords that h
 Instructions for the agent go here...
 ```
 
-Optional frontmatter fields: `license` (default: MIT), `metadata` (author, version, etc.)
+For compatibility across Claude Desktop and Claude Cowork, do not add extra frontmatter fields in `SKILL.md`. Use only `name` and `description`.
 
 ### 3. Follow the naming conventions
 
@@ -58,12 +58,48 @@ skills/your-skill-name/
 - Add examples of inputs and outputs
 - Cover common edge cases
 
+### Validate frontmatter before opening a PR
+
+Run:
+
+```bash
+python scripts/validate_frontmatter.py
+```
+
+This enforces Claude Desktop/Cowork-compatible frontmatter (`name` + `description` only).
+
+### Validate plugin marketplace manifest
+
+Run:
+
+```bash
+python scripts/validate_marketplace.py
+```
+
+This ensures `.claude-plugin/marketplace.json` stays in sync with `skills/` and references only existing skill directories.
+
+### Track versions outside frontmatter
+
+To keep Claude Desktop/Cowork compatibility, do **not** store version in `SKILL.md` frontmatter.
+
+Use this workflow instead:
+
+1. Update `VERSIONS.md` for any skill change (`Version` + `Last Updated`).
+2. Use conventional commits so Git history is searchable by skill name.
+3. Optionally create a Git tag for releases (e.g. `skills-v1.1.0`).
+
+Validate the version table:
+
+```bash
+python scripts/validate_versions.py
+```
+
 ## Improving Existing Skills
 
 1. Read the existing skill thoroughly
 2. Test your changes locally
 3. Keep changes focused and minimal
-4. Update the version in metadata if making significant changes
+4. Keep frontmatter limited to `name` and `description` (no version metadata)
 
 ## Submitting Your Contribution
 
@@ -77,6 +113,8 @@ skills/your-skill-name/
    - [Documentation](?template=documentation.md)
 
 ## Skill Quality Checklist
+
+- [ ] If you changed the plugin manifest, run `python scripts/validate_marketplace.py`
 
 - [ ] `name` matches directory name
 - [ ] `description` clearly explains when to use the skill
